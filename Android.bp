@@ -23,6 +23,10 @@ cc_library {
     sanitize: {
         all_undefined: true,
     },
+    // Libjxl is not CFI-enabled, so disabling LTO here is safe.
+    lto: {
+        never: true,
+    },
     export_include_dirs: [
         "lib/include",
         "gen/include",
